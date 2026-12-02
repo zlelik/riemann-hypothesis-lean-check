@@ -1,0 +1,20 @@
+Verification of the Lean project 'riemann-hypothesis' in /root/rh-check/check-riemann-hypothesis/lean
+Started:     Sun Nov 22 12:24:15 UTC 2026
+Lean:        Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean4export: commit 15f6055e299ad5b89345e533cc2192f4cc00f659
+Lean4Lean:   commit 67f63b0c818920dfaed2ad07ccff187a6a8fe1e3
+nanoda:      commit 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
+Resumed:     Wed Nov 25 11:49:03 UTC 2026, at step 2.10
+
+2.1 Project files identical to the published files   PASSED   checksum 006b98c1b955017540cd9e2dc8e95936da168de104427bf170528e93bd6ebebe
+2.2 lake build (Lean's kernel checks every proof)    PASSED   24 hours 13 minutes; log: /root/rh-check/check-riemann-hypothesis/results/build.log
+2.3 Libraries at the pinned versions                 PASSED   all 9 libraries
+2.4 No errors and no 'sorry' in the build messages   PASSED   0 errors, 0 sorry
+2.5 Only the standard axioms are used                PASSED   propext, Classical.choice, Quot.sound; 0 hours 1 minutes
+2.6 Statements are the reference statements          PASSED   statements checked: 5, theorems checked: 5; 0 hours 1 minutes
+2.7 leanchecker: Lean's kernel again                 PASSED   19 hours 29 minutes
+2.8 Export for nanoda                                PASSED   58G written; 2 hours 14 minutes
+2.9 nanoda: external type checker                    PASSED   Checked 1484729 declarations; 0 hours 58 minutes
+2.10 Lean4Lean: second kernel implementation         PASSED   checked 2660201 declarations; 26 hours 22 minutes
+
+Finished: Thu Nov 26 14:11:03 UTC 2026

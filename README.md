@@ -1,6 +1,29 @@
 # How to verify the Lean proof of the Riemann Hypothesis claim
 
-This repository lets anyone check, on a Linux computer, the Lean proof that was released at https://alpo.ge as `lean.tar.gz.part01` to `lean.tar.gz.part14` and announced at https://lean4.dev/proofs/riemann-hypothesis-claim. All checks are automatic. The repository also contains a small test project, with which every step can be tried in about 15 minutes, before the check of the real proof, which takes days.
+This repository lets anyone check, on a Linux computer, the Lean proof that was released at https://alpo.ge as `lean.tar.gz.part01` to `lean.tar.gz.part14` and announced at https://lean4.dev/proofs/riemann-hypothesis-claim. The claim was published on 20 November 2026, the date of the author's note `remark.pdf` on https://alpo.ge and of the page at lean4.dev. All checks are automatic. The repository also contains a small test project, with which every step can be tried in about 15 minutes, before the check of the real proof, which takes days.
+
+## Validation of the Riemann Hypothesis proof
+
+`run-checks.sh` checked the Riemann Hypothesis proof from 22 to 26 November 2026, on a Linux computer inside the Docker container of section "Quick start". **All 10 steps PASSED.** The log files of this run are in the folder [`results`](results). The build log, `build.log`, is packed in [`results/build.zip`](results/build.zip).
+
+**What was checked:** the author's 14 parts (239,275,554 bytes), unpacked into 175,190 files: 175,187 Lean files with 17,374,215 lines (15,531,759 of them not empty; 1,030,531,854 bytes), plus `lakefile.toml`, `lean-toolchain` and `lake-manifest.json`. The software was Lean 4.33.1, Mathlib at commit `0df444a3…` with its 8 helper libraries, and the tool versions of section "Versions of the checking tools". A declaration, in the table below, is one named item of a proof: a definition, a theorem or a data type.
+
+| Step | What was checked | Result | Time |
+|---|---|---|---|
+| 2.1 | the project files, against the published checksum | identical | under 1 minute |
+| 2.2 | `lake build`: Lean compiles every file, and its kernel (the small part of Lean that checks proofs) checks every proof | all 175,187 files compiled, none failed | 24 hours 13 minutes |
+| 2.3 | the library versions that the build used | all 9 at the pinned commits | under 1 minute |
+| 2.4 | the build log, 2,401,673 lines, for errors and for `sorry` (Lean's placeholder for a missing proof) | 0 errors, 0 `sorry`; the 460,321 warnings are notes of style checkers (linters) and notes about renamed Mathlib names | under 1 minute |
+| 2.5 | the axioms (statements accepted without proof) that the five main theorems use | only `propext`, `Classical.choice` and `Quot.sound`, the three standard axioms that all of Mathlib uses | 1 minute |
+| 2.6 | the five statements, against the reference statements | 5 of 5 identical; each main theorem proves exactly its statement | 1 minute |
+| 2.7 | leanchecker `--fresh`: Lean's kernel checks every stored declaration again, in a new process, including those of Lean's own library | everything in `Main.lean` and in the files it imports accepted | 19 hours 29 minutes |
+| 2.8 | lean4export: the main theorems and everything they depend on, written to one file | about 62 gigabytes (58 gibibytes), no message | 2 hours 14 minutes |
+| 2.9 | nanoda, the separately written checker, on that file | 1,484,729 declarations accepted: everything the main theorems depend on | 58 minutes |
+| 2.10 | Lean4Lean, the second implementation of Lean's kernel | 2,660,201 declarations accepted: everything in `Main.lean` and in the files it imports, including all of Mathlib | 26 hours 22 minutes |
+
+The 10 steps took about 73 hours of computing. For steps 2.4, 2.6, 2.7 and 2.8 an empty log is the success output, so these four logs are empty. Lean4Lean's default step budget (its fixed limit on computation steps, reported as `(kernel) deterministic timeout` when it runs out) was not enough for this proof, so step 2.10 ran with 1000 times the default budget (see "Notes").
+
+**What this shows:** Lean's kernel (in the build and again in leanchecker) and two further checkers, nanoda and Lean4Lean, accept the five main theorems, which state the Riemann Hypothesis as defined in Mathlib and the generalized Riemann Hypothesis for Dirichlet L-functions, and these theorems use only the three standard axioms. The result rests on the correctness of these checkers, of Lean's logic and of Mathlib's definitions, and comes from one verification on one computer; repetitions by others are welcome.
 
 ## Contents of this repository
 
@@ -11,6 +34,7 @@ This repository lets anyone check, on a Linux computer, the Lean proof that was 
 | `run-checks.sh` | section 2: runs all checks and writes a summary |
 | `test-project/` | the source files of the test project (section "The two projects") |
 | `test-project.tar.gz` | the test project packed into one archive; `install-software.sh` takes the test project from this archive, or from the web link that you set |
+| `results/` | the log files and `summary.txt` of the check of the Riemann Hypothesis proof from 22 to 26 November 2026 (section "Validation of the Riemann Hypothesis proof"); the build log is packed in `build.zip` |
 
 The files of the Riemann Hypothesis proof are **not** part of this repository. `install-software.sh` downloads the 14 parts from the author's website, joins them into one archive, unpacks it, and confirms with checksums that every file is identical to the author's release (section "Checksums").
 
